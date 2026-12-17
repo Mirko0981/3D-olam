@@ -43,12 +43,13 @@ footer{text-align:center;color:#83abc9;padding:30px 0 5px;font-size:11px}
 @media(max-width:620px){.profile{display:inline-flex!important}.tiles{grid-template-columns:1fr 1fr}}
 .formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px}.formula-card{background:#eff8ff;color:#17344f;border-radius:16px;padding:17px;border:1px solid #c9dfed}.formula-card h3{margin:0 0 10px}.formula-card .formula{font-size:14px}.shapeitem{cursor:pointer;transition:.2s}.shapeitem:hover{transform:translateY(-3px);border:1px solid #87bfe0}.shapeitem.selected{outline:3px solid #53b5e3}.profile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.student-actions{display:flex;gap:8px;margin-top:10px}.student-actions .btn{flex:1}
 @media(max-width:850px){.profile-grid{grid-template-columns:repeat(2,1fr)}}
+.roster-form{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.roster-form input{width:100%;padding:12px;border:1px solid #c7ddeb;border-radius:10px}.roster-form label{display:block;font-size:12px;font-weight:800;margin-bottom:5px}.roster-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#e2f1fb;border-radius:12px;padding:12px;margin:8px 0}.roster-row b{color:#17344f}.roster-meta{display:flex;gap:7px;flex-wrap:wrap}.roster-empty{color:#607b94;padding:12px}.roster-limit{font-size:12px;color:#607b94;margin-top:8px}@media(max-width:620px){.roster-form{grid-template-columns:1fr}.roster-row{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <div id="registerGate"><div class="regbox"><div style="font-size:35px">❄️ 🎓</div><h1>Qishki Geometriya Akademiyasi</h1><p>Har bir o‘quvchi o‘z ism va familiyasini kiritsin. Turnir natijalari va umumiy reytingda saqlanadi.</p><div id="authRegisterFields"><label>Ism</label><input id="firstName" placeholder="Ismingiz" autocomplete="given-name" maxlength="40"><label>Familiya</label><input id="lastName" placeholder="Familiyangiz" autocomplete="family-name" maxlength="50"></div><button class="btn primary" id="authSubmit" style="width:100%" onclick="register()">Ro‘yxatdan o‘tish ❄</button><div id="regError" style="color:#b32626;font-size:12px;margin-top:8px"></div></div></div>
 <div class="snow" id="snow"></div>
-<header><div class="logo">❄ <em>GEOMETRIYA</em> AKADEMIYASI</div><nav><button onclick="page('home')">⌂ Bosh sahifa</button><button onclick="page('lab')">⬡ 3D laboratoriya</button><button onclick="page('games')">🎮 O‘yinlar</button><button onclick="page('tournament')">🏆 Turnir</button><button onclick="page('library')">📚 Ma’lumotlar</button><button onclick="page('formulas')">📐 Formulalar</button><button onclick="page('profile')">🏅 Profil</button><button onclick="page('leaderboard')">🥇 Reyting</button></nav><button class="btn" id="musicToggle" onclick="toggleCalmMusic()" title="Sokin musiqani yoqish/o‘chirish">♫ Musiqa: o‘chiq</button><button class="profile" id="profileName" onclick="page('profile')">O‘quvchi · Profil</button></header>
+<header><div class="logo">❄ <em>GEOMETRIYA</em> AKADEMIYASI</div><nav><button onclick="page('home')">⌂ Bosh sahifa</button><button onclick="page('lab')">⬡ 3D laboratoriya</button><button onclick="page('games')">🎮 O‘yinlar</button><button onclick="page('tournament')">🏆 Turnir</button><button onclick="page('roster')">👥 Ro‘yxatdagi o‘quvchilar</button><button onclick="page('library')">📚 Ma’lumotlar</button><button onclick="page('formulas')">📐 Formulalar</button><button onclick="page('profile')">🏅 Profil</button><button onclick="page('leaderboard')">🥇 Reyting</button></nav><button class="btn" id="musicToggle" onclick="toggleCalmMusic()" title="Sokin musiqani yoqish/o‘chirish">♫ Musiqa: o‘chiq</button><button class="profile" id="profileName" onclick="page('profile')">O‘quvchi · Profil</button></header>
 <main>
 <section id="home" class="page active"><div class="homehero"><div><div class="tag">❄ Qishki mavsum · 3D matematika</div><h1>Geometriya — cheksiz imkoniyatlar olami!</h1><p>3D shakllarni o‘rganing, kesimlarni sinab ko‘ring va qishki bilim musobaqalarida g‘olib bo‘ling.</p><button class="btn primary" onclick="page('games')">O‘yinlarni boshlash ▶</button></div><div class="heroart">🔷 🔺</div></div><div class="tiles"><div class="tile"><div class="ico">🧊</div><h3>3D laboratoriya</h3><p>Shakllarni aylantiring va kesimlarni kuzating.</p></div><div class="tile"><div class="ico">📐</div><h3>Formulalar</h3><p>Hajm va sirt yuzalarini o‘rganing.</p></div><div class="tile"><div class="ico">🧩</div><h3>Xatoni tuzatish</h3><p>Noto‘g‘ri geometrik shakllarni to‘g‘rilang.</p></div><div class="tile"><div class="ico">🏆</div><h3>Turnir</h3><p>Raqiblarni yengib finalga chiqing.</p></div></div></section>
 <section id="lab" class="page"><div class="hero"><div><h1>3D laboratoriya</h1><p>Oq doskada shaklni kuzating, o‘lcham va kesimni boshqaring.</p></div><span class="tag">Sichqoncha yoki barmoq bilan aylantiring</span></div><div class="labgrid"><div><div class="viewer" id="viewer"><div class="viewlabel" id="viewlabel">Kub · 3D ko‘rinish</div><div class="hint">Aylantirish: sudrang · Kattalashtirish: ikki barmoq / scroll · Uchlar A, B, C... bilan belgilanadi</div></div><div class="stats"><div class="stat"><b id="vol">27.00</b><span>Hajm V</span></div><div class="stat"><b id="surf">54.00</b><span>To‘la sirt S</span></div><div class="stat"><b id="edgecount">12</b><span>Qirralar</span></div></div><div class="lower"><div class="panel"><h3>📐 Formulalar</h3><div id="formula"></div></div><div class="panel"><h3>📘 Ma’lumot</h3><div class="desc" id="shapeInfo"></div></div></div></div>
@@ -56,6 +57,21 @@ footer{text-align:center;color:#83abc9;padding:30px 0 5px;font-size:11px}
 <section id="games" class="page"><div class="hero"><div><h1>🎮 Qishki o‘yinlar</h1><p>Faqat 3D shakllar, ularning xossalari, kesimlari va formulalari bo‘yicha savollar.</p></div><span class="tag">Bilimingizni sinang!</span></div><div class="gamegrid"><div class="gamecard"><div><div class="ico">🧩</div><h3>Xatoni tuzat</h3><p>Noto‘g‘ri chizma va geometrik xossalarni aniqlang.</p></div><button class="btn primary" onclick="startRepairGame()">▶ O‘ynash</button></div><div class="gamecard"><div><div class="ico">👥</div><h3>1 jamoa</h3><p>Birgalikda savollarga javob bering va umumiy ball to‘plang.</p></div><button class="btn primary" onclick="startGame('one')">▶ O‘ynash</button></div><div class="gamecard"><div><div class="ico">⚔️</div><h3>2 jamoa</h3><p>Ikki jamoa navbat bilan bellashadi.</p></div><button class="btn gold" onclick="startGame('two')">▶ O‘ynash</button></div><div class="gamecard"><div><div class="ico">🏆</div><h3>Random turnir</h3><p>Ro‘yxatdan o‘tgan o‘quvchilar tasodifiy tanlanadi.</p></div><button class="btn" onclick="page('tournament')">Turnirga kirish</button></div><div class="gamecard"><div><div class="ico">⚡</div><h3>Kunlik vazifa</h3><p>Har kuni yangi geometriya sinovi va bonus XP.</p></div><button class="btn gold" onclick="startDailyChallenge()">▶ Boshlash</button></div><div class="gamecard"><div><div class="ico">📐</div><h3>Formula jangi</h3><p>Formulalarni tez va aniq toping.</p></div><button class="btn" onclick="startFormulaGame()">▶ Boshlash</button></div></div></section>
 <section id="play" class="page"><div class="hero"><div><h1 id="playTitle">Bellashuv</h1><p id="playSubtitle">Savolga javob bering.</p></div><span class="tag" id="playTag">1 / 10</span></div><div class="gamewrap"><div style="display:flex;justify-content:space-between"><b id="playScore">Ball: 0</b><b id="playTimer">❄</b></div><div class="progress"><i id="progress"></i></div><div class="question" id="question">Savol</div><div class="answers" id="answers"></div><div id="feedback" class="desc" style="margin:14px 0"></div><button id="next" class="btn primary" onclick="nextQuestion()" disabled>Keyingi savol</button></div></section>
 <section id="tournament" class="page"><div class="hero"><div><h1>🏆 Qishki turnir</h1><p>Ro‘yxatdan o‘tgan o‘quvchilar tasodifiy tanlanadi. Natijalar umumiy reytingga qo‘shiladi.</p></div><span class="tag">Har duelda 2 savol</span></div><div class="gamewrap"><h2>🎲 Akkauntlar orasidan random turnir</h2><p class="small">Turnirga saytda ro‘yxatdan o‘tgan o‘quvchilar tasodifiy tanlanadi. Ishtirokchilar sonini belgilang.</p><div class="twocol"><select id="tournamentSize"><option>4</option><option selected>8</option><option>16</option><option>32</option></select><button class="btn gold" onclick="createAccountTournament()">Random turnir yaratish</button></div><div id="accountTournament" class="desc" style="margin:12px 0"></div><h3>Ro‘yxatdan o‘tgan o‘quvchilar</h3><div id="studentRoster" class="desc">Yuklanmoqda...</div><textarea id="names" style="display:none"></textarea><div id="bracket" class="desc">Turnir hali boshlanmadi.</div></div></section>
+<section id="roster" class="page">
+  <div class="hero"><div><h1>👥 Ro‘yxatdagi o‘quvchilar</h1><p>Turnir ishtirokchilari uchun ism va familiyalarni qo‘shing.</p></div><span class="tag" id="rosterCount">0 / 15</span></div>
+  <div class="gamewrap">
+    <h2>Yangi ishtirokchi</h2>
+    <div class="roster-form">
+      <div><label for="rosterFirst">Ism</label><input id="rosterFirst" maxlength="40" placeholder="Masalan: Ali"></div>
+      <div><label for="rosterLast">Familiya</label><input id="rosterLast" maxlength="50" placeholder="Masalan: Valiyev"></div>
+      <button class="btn gold" onclick="addRosterStudent()">+ Qo‘shish</button>
+    </div>
+    <div id="rosterError" class="desc" style="color:#b32626;margin-top:8px"></div>
+    <div class="roster-limit">Eng ko‘pi bilan 15 ta o‘quvchi qo‘shish mumkin. Qo‘shilganlar turnir va umumiy reytingda ishtirok etadi.</div>
+    <h3 style="margin-top:18px">Ishtirokchilar ro‘yxati</h3>
+    <div id="rosterList" class="desc">Yuklanmoqda...</div>
+  </div>
+</section>
 <section id="library" class="page"><div class="hero"><div><h1>Geometrik shakllar</h1><p>Kerakli shaklni tanlab laboratoriyada oching.</p></div></div><div id="shapegrid" class="shapegrid"></div><div class="gamewrap" style="margin-top:16px"><h2 id="storyTitle">📚 Shakllar ensiklopediyasi</h2><div id="shapeStory" class="desc">Shaklni tanlang: uning tarixi, xususiyatlari va hayotdagi qo‘llanilishi shu yerda ko‘rinadi.</div></div></section>
 <section id="formulas" class="page">
   <div class="hero"><div><h1>📐 Geometrik shakllar formulalari</h1><p>Shakllarning hajmi, to‘la sirti va asosiy o‘lchov formulalarini ko‘ring.</p></div><span class="tag">V — hajm · S — sirt yuzasi</span></div>
@@ -73,9 +89,9 @@ function register(){let f=$('firstName').value.trim(),l=$('lastName').value.trim
 function setUser(u){$('profileName').textContent=u.first+' '+u.last;$('registerGate').style.display='none'}
 try{let u=JSON.parse(localStorage.getItem('qga_user'));if(u&&u.first&&u.last)setUser(u)}catch(e){}
 function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');if(id==='lab')setTimeout(resize3d,50)}
-let scene,camera,renderer,group,planeMesh,drag=false,px=0,py=0,rx=-.35,ry=.55,clipPlane;
+let scene,camera,renderer,group,planeMesh,drag=false,px=0,py=0,rx=-.35,ry=.55,clipPlane,fallbackZoom=1;
 function init3d(){let host=$('viewer');scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(8,6,10);renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true;host.appendChild(renderer.domElement);scene.add(new THREE.HemisphereLight(0xdaf4ff,0x26364a,2));let l=new THREE.DirectionalLight(0xffffff,2);l.position.set(7,9,7);scene.add(l);let l2=new THREE.DirectionalLight(0x55caff,1);l2.position.set(-6,4,-5);scene.add(l2);let grid=new THREE.GridHelper(12,24,0xc8d5e2,0xe5ebf1);grid.position.y=-3.5;scene.add(grid);group=new THREE.Group();scene.add(group);resize3d();renderer.domElement.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-px)*.009;rx+=(e.clientY-py)*.009;rx=Math.max(-1.4,Math.min(1.4,rx));px=e.clientX;py=e.clientY;group.rotation.set(rx,ry,0)});renderer.domElement.addEventListener('pointerup',()=>drag=false);renderer.domElement.addEventListener('wheel',e=>{camera.position.multiplyScalar(e.deltaY>0?1.08:.92);camera.position.clampLength(5,24)});loop3d();drawShape()}
-function resize3d(){if(!renderer)return;let r=$('viewer').getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height)}
+function resize3d(){if(renderer){let r=$('viewer').getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height)}else if(document.getElementById('lab').classList.contains('active')){drawFallback()}}
 window.addEventListener('resize',resize3d);function loop3d(){requestAnimationFrame(loop3d);if(renderer)renderer.render(scene,camera)}
 function geometry(t,a,b,h){switch(t){case'cube':return new THREE.BoxGeometry(a,a,a);case'box':return new THREE.BoxGeometry(a,h,b);case'prism3':return new THREE.CylinderGeometry(a/1.3,a/1.3,h,3,1);case'prism4':return new THREE.CylinderGeometry(a/1.3,a/1.3,h,4,1);case'prism5':return new THREE.CylinderGeometry(a/1.3,a/1.3,h,5,1);case'cylinder':return new THREE.CylinderGeometry(a/2,a/2,h,128,1);case'cone':return new THREE.ConeGeometry(a/2,h,160,1);case'pyramid3':return new THREE.CylinderGeometry(0,a/1.35,h,3,1);case'pyramid4':return new THREE.CylinderGeometry(0,a/1.35,h,4,1);case'tetra':return new THREE.TetrahedronGeometry(a,0);case'octa':return new THREE.OctahedronGeometry(a,0);case'sphere':return new THREE.SphereGeometry(a/2,64,48)}}
 
@@ -117,9 +133,9 @@ function addVertexLabels(geo,type,a,b,h){
   $('shapeInfo').dataset.vertexNames=letters.join(', ');
 }
 
-function drawShape(){if(!renderer){drawFallback();let t=$('shape').value,a=+$('a').value,b=+$('b').value,h=+$('h').value;calculate(t,a,b,h);$('viewlabel').textContent=$('shape').selectedOptions[0].text+' · zaxira ko‘rinish';return}while(group.children.length)group.remove(group.children[0]);let t=$('shape').value,a=+$('a').value,b=+$('b').value,h=+$('h').value;let g=geometry(t,a,b,h);g.computeVertexNormals();let ang=+$('angle').value*Math.PI/180,y=+$('cutH').value;clipPlane=new THREE.Plane(new THREE.Vector3(Math.sin(ang),Math.cos(ang),0).normalize(),-y);let m=new THREE.MeshStandardMaterial({color:0x1688c9,metalness:.08,roughness:.38,side:THREE.DoubleSide,clippingPlanes:$('cutOn').checked?[clipPlane]:[]});group.add(new THREE.Mesh(g,m));let edge=new THREE.LineSegments(new THREE.EdgesGeometry(g,20),new THREE.LineBasicMaterial({color:0x123e63,transparent:true,opacity:1}));edge.visible=$('wire').checked;group.add(edge);addVertexLabels(g,t,a,b,h);planeMesh=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({color:0x27a8e8,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}));planeMesh.position.set(0,y,0);planeMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(Math.sin(ang),Math.cos(ang),0).normalize());planeMesh.visible=$('cutOn').checked;group.add(planeMesh);$('viewlabel').textContent=$('shape').selectedOptions[0].text+' · 3D ko‘rinish';$('av').textContent=a.toFixed(1);$('bv').textContent=b.toFixed(1);$('hv').textContent=h.toFixed(1);$('cv').textContent=y.toFixed(2);$('angv').textContent=$('angle').value+'°';calculate(t,a,b,h)}
+function drawShape(){if(!renderer){drawFallback();let t=$('shape').value,a=+$('a').value,b=+$('b').value,h=+$('h').value;calculate(t,a,b,h);$('viewlabel').textContent=$('shape').selectedOptions[0].text+' · 3D ko‘rinish';return}while(group.children.length)group.remove(group.children[0]);let t=$('shape').value,a=+$('a').value,b=+$('b').value,h=+$('h').value;let g=geometry(t,a,b,h);g.computeVertexNormals();let ang=+$('angle').value*Math.PI/180,y=+$('cutH').value;clipPlane=new THREE.Plane(new THREE.Vector3(Math.sin(ang),Math.cos(ang),0).normalize(),-y);let m=new THREE.MeshStandardMaterial({color:0x1688c9,metalness:.08,roughness:.38,side:THREE.DoubleSide,clippingPlanes:$('cutOn').checked?[clipPlane]:[]});group.add(new THREE.Mesh(g,m));let edge=new THREE.LineSegments(new THREE.EdgesGeometry(g,20),new THREE.LineBasicMaterial({color:0x123e63,transparent:true,opacity:1}));edge.visible=$('wire').checked;group.add(edge);addVertexLabels(g,t,a,b,h);planeMesh=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({color:0x27a8e8,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}));planeMesh.position.set(0,y,0);planeMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(Math.sin(ang),Math.cos(ang),0).normalize());planeMesh.visible=$('cutOn').checked;group.add(planeMesh);$('viewlabel').textContent=$('shape').selectedOptions[0].text+' · 3D ko‘rinish';$('av').textContent=a.toFixed(1);$('bv').textContent=b.toFixed(1);$('hv').textContent=h.toFixed(1);$('cv').textContent=y.toFixed(2);$('angv').textContent=$('angle').value+'°';calculate(t,a,b,h)}
 function calculate(t,a,b,h){let V=0,S=0,E='—',f='';let d='';if(t==='cube'){V=a**3;S=6*a*a;E=12;f=`V = a³ = ${V.toFixed(2)}<br>S = 6a² = ${S.toFixed(2)}`;d='6 ta teng kvadrat yuzi, 12 ta qirrasi va 8 ta uchi bor.'}else if(t==='box'){V=a*b*h;S=2*(a*b+a*h+b*h);E=12;f=`V = abh = ${V.toFixed(2)}<br>S = 2(ab+ah+bh) = ${S.toFixed(2)}`;d='6 ta to‘g‘ri to‘rtburchak yuzdan iborat.'}else if(t==='cylinder'||t==='cone'){let r=a/2,l=Math.sqrt(r*r+h*h);V=Math.PI*r*r*h/(t==='cone'?3:1);S=t==='cone'?Math.PI*r*(r+l):2*Math.PI*r*(r+h);E='—';f=t==='cone'?`V = πr²h/3 = ${V.toFixed(2)}<br>S = πr(r+l) = ${S.toFixed(2)}<br>l = √(r²+h²) = ${l.toFixed(2)}`:`V = πr²h = ${V.toFixed(2)}<br>S = 2πr(r+h) = ${S.toFixed(2)}`;d=t==='cone'?'Bitta doiraviy asos va bitta cho‘qqiga ega. Asosi 160 segment bilan silliq doira ko‘rinishida.':'Ikki doiraviy asos va bitta egri yon sirtga ega.'}else if(t==='sphere'){let r=a/2;V=4*Math.PI*r**3/3;S=4*Math.PI*r*r;f=`V = 4πr³/3 = ${V.toFixed(2)}<br>S = 4πr² = ${S.toFixed(2)}`;d='Shar sirtidagi barcha nuqtalar markazdan radius masofasida.'}else{let k=t==='prism3'||t==='pyramid3'||t==='tetra'?3:t==='prism5'?5:4,r=a/1.3,base=k*r*r*Math.sin(2*Math.PI/k)/2,p=2*k*r*Math.sin(Math.PI/k);if(t.startsWith('prism')){V=base*h;S=2*base+p*h;E=3*k;f=`V = Sₐh = ${V.toFixed(2)}<br>S = 2Sₐ + Pₐh = ${S.toFixed(2)}`;d=`Muntazam ${k} burchakli prizma: 2 ta asos va ${k} ta yon yuzi bor.`}else{V=base*h/3;let sl=Math.sqrt(h*h+r*r);S=base+p*sl/2;E=t==='tetra'?6:t==='octa'?12:2*k;f=`V = Sₐh/3 = ${V.toFixed(2)}<br>S ≈ Sₐ + Pₐl/2 = ${S.toFixed(2)}`;d=t==='tetra'?'4 ta uchburchak yuzli tetraedr.':t==='octa'?'8 ta uchburchak yuzli oktaedr.':`${k} burchakli asosli piramida.`}}$('vol').textContent=V.toFixed(2);$('surf').textContent=S.toFixed(2);$('edgecount').textContent=E;$('formula').innerHTML=f.split('<br>').map(x=>`<div class="formula">${x}</div>`).join('');$('shapeInfo').textContent=d+(['cylinder','sphere'].includes(t)?' Uchlari yo‘q — egri sirtli shakl.':t==='cone'?'Cho‘qqisi S harfi bilan belgilangan.':' Uchlar harflar bilan belgilangan: A, B, C...')}
-function resetCamera(){rx=-.35;ry=.55;group.rotation.set(rx,ry,0);camera.position.set(8,6,10)}
+function resetCamera(){rx=-.35;ry=.55;fallbackZoom=1;if(group)group.rotation.set(rx,ry,0);if(camera)camera.position.set(8,6,10);if(!renderer)drawFallback()}
 ['shape','a','b','h','cutOn','cutH','angle','wire'].forEach(id=>$(id).addEventListener('input',drawShape));
 const shapes=[['cube','Kub','6 ta teng kvadrat yuz'],['box','Parallelepiped','6 ta to‘g‘ri to‘rtburchak yuz'],['prism3','Uchburchakli prizma','3 ta yon yuz'],['prism4','To‘rtburchakli prizma','4 ta yon yuz'],['prism5','Beshburchakli prizma','5 ta yon yuz'],['cylinder','Silindr','2 ta doiraviy asos'],['cone','Konus','Doiraviy asos va cho‘qqi'],['pyramid3','Uchburchakli piramida','3 burchakli asos'],['pyramid4','To‘rtburchakli piramida','4 burchakli asos'],['tetra','Tetraedr','4 ta uchburchak yuz'],['octa','Oktaedr','8 ta uchburchak yuz'],['sphere','Shar','Silliq sferik sirt']];
 $('shapegrid').innerHTML=shapes.map(s=>`<div class="shapeitem" onclick="showShapeStory('${s[0]}')"><h3>${s[1]}</h3><p>${s[2]}</p><button class="btn" onclick="event.stopPropagation();openShape('${s[0]}')">Laboratoriyada ochish</button></div>`).join('');
@@ -153,8 +169,140 @@ function renderBracket(){ $('bracket').innerHTML=`<h3>${roundNum}-raund · ${rou
 function nextDuel(){if(matchNum>=roundPairs.length){tournamentPlayers=roundWinners;roundNum++;makeRound();return}duelPair=roundPairs[matchNum];if(duelPair.includes('BYE')){roundWinners.push(duelPair[0]==='BYE'?duelPair[1]:duelPair[0]);matchNum++;nextDuel();return}duelQ=0;duelPoints=[0,0];showDuelQuestion()}
 function showDuelQuestion(){let q=Q[Math.floor(Math.random()*Q.length)];$('bracket').innerHTML=`<h3>${roundNum}-raund · ${matchNum+1}-duel</h3><div class="match"><b>${duelPair[0]}</b><span class="vs">VS</span><b>${duelPair[1]}</b></div><p><b>${duelPair[duelQ%2]}</b> javob beradi · savol ${duelQ+1}/2</p><div class="question">${q[0]}</div><div class="answers">${q[1].map((a,i)=>`<button onclick="duelAnswer(${i},${q[2]})">${a}</button>`).join('')}</div><p id="duelMsg" class="small"></p>`}
 function duelAnswer(i,correct){let player=duelQ%2;if(i===correct)duelPoints[player]++;document.querySelectorAll('#bracket .answers button').forEach(b=>b.disabled=true);$('duelMsg').textContent=i===correct?'To‘g‘ri javob!':'Noto‘g‘ri javob.';setTimeout(()=>{duelQ++;if(duelQ<2)showDuelQuestion();else{let winner=duelPoints[0]===duelPoints[1]?duelPair[Math.floor(Math.random()*2)]:duelPair[duelPoints[0]>duelPoints[1]?0:1];roundWinners.push(winner);fetch('/api/tournament_score',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({players:[{user_id:tournamentUserMap[duelPair[0]],name:duelPair[0],points:duelPoints[0]*10+(winner===duelPair[0]?10:0)},{user_id:tournamentUserMap[duelPair[1]],name:duelPair[1],points:duelPoints[1]*10+(winner===duelPair[1]?10:0)}]})}).then(()=>{}).catch(e=>console.warn(e));$('bracket').innerHTML+=`<div class="match"><b>G‘olib: ${winner}</b><span>${duelPoints[0]} : ${duelPoints[1]}</span></div>`;matchNum++;setTimeout(nextDuel,900)}},700)}
-function drawFallback(){const host=$('viewer');let old=host.querySelector('canvas');if(old)old.remove();let c=document.createElement('canvas');c.width=Math.max(320,host.clientWidth*2);c.height=Math.max(300,host.clientHeight*2);c.style.width='100%';c.style.height='100%';host.insertBefore(c,host.querySelector('.viewlabel'));let x=c.getContext('2d');if(!x)return;let w=c.width,h=c.height,cx=w/2,cy=h/2;x.clearRect(0,0,w,h);x.strokeStyle='#174b73';x.fillStyle='rgba(44,157,218,.20)';x.lineWidth=5;x.lineJoin='round';let type=$('shape').value,a=+$('a').value,b=+$('b').value,hh=+$('h').value;let scale=Math.min(w,h)*.105;function pt(X,Y,Z){return [cx+(X-Z*.48)*scale,cy+(X*.27+Z*.27-Y)*scale]}function line(A,B){let p=pt(...A),q=pt(...B);x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke()}function poly(v){x.beginPath();v.forEach((p,i)=>{let q=pt(...p);i?x.lineTo(...q):x.moveTo(...q)});x.closePath();x.fill();x.stroke()}let A=a/2,B=(type==='box'?b:a)/2,H=hh/2;if(type==='sphere'){let r=scale*a/2;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill();x.stroke();x.beginPath();x.ellipse(cx,cy,r,r*.28,0,0,Math.PI*2);x.stroke()}else if(type==='cone'||type==='cylinder'){let r=scale*a/2,top=cy-scale*H,bot=cy+scale*H;x.beginPath();x.ellipse(cx,bot,r,r*.28,0,0,Math.PI*2);x.fill();x.stroke();x.beginPath();if(type==='cone'){x.moveTo(cx,top);x.lineTo(cx-r,bot);x.moveTo(cx,top);x.lineTo(cx+r,bot)}else{x.moveTo(cx-r,bot);x.lineTo(cx-r,top);x.moveTo(cx+r,bot);x.lineTo(cx+r,top);x.ellipse(cx,top,r,r*.28,0,Math.PI,Math.PI*2)}x.stroke()}else{let n=type==='prism3'||type==='pyramid3'?3:type==='prism5'?5:4,bottom=[],top=[];for(let i=0;i<n;i++){let ang=2*Math.PI*i/n-Math.PI/2;bottom.push([Math.cos(ang)*A,-H,Math.sin(ang)*B]);top.push([Math.cos(ang)*A,H,Math.sin(ang)*B])}if(type.startsWith('pyramid')){poly(bottom);let apex=[0,H,0];bottom.forEach(v=>line(v,apex))}else{poly(bottom);poly(top);for(let i=0;i<n;i++)line(bottom[i],top[i])}}x.fillStyle='#31536f';x.font='bold 18px Arial';x.textAlign='center';x.fillText('Geometrik shakl · interaktiv doska',cx,h-30)}
-function boot3d(){calculate($('shape').value,+$('a').value,+$('b').value,+$('h').value);let sources=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js','https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js','https://unpkg.com/three@0.152.2/build/three.min.js'];let i=0;function attempt(){if(window.THREE){try{init3d();return}catch(e){console.warn('WebGL ishga tushmadi',e)}}if(i>=sources.length){drawFallback();$('viewlabel').textContent='3D kutubxona yuklanmadi · zaxira ko‘rinish';return}let sc=document.createElement('script');sc.src=sources[i++];sc.onload=()=>{try{init3d()}catch(e){attempt()}};sc.onerror=attempt;document.head.appendChild(sc)}attempt()}
+function drawFallback(){
+  const host=$('viewer');
+  let old=host.querySelector('canvas'); if(old)old.remove();
+  const c=document.createElement('canvas');
+  c.width=Math.max(320,host.clientWidth*2); c.height=Math.max(300,host.clientHeight*2);
+  c.style.width='100%'; c.style.height='100%';
+  host.insertBefore(c,host.querySelector('.viewlabel'));
+  const x=c.getContext('2d'); if(!x)return;
+  const w=c.width,h=c.height,cx=w/2,cy=h/2;
+  x.clearRect(0,0,w,h);
+  const type=$('shape').value,a=+$('a').value,b=+$('b').value,hv=+$('h').value;
+  const scale=Math.min(w,h)*.105*fallbackZoom;
+  function project(v){
+    let [X,Y,Z]=v;
+    const cyy=Math.cos(rx), sy=Math.sin(rx), cz=Math.cos(ry), sz=Math.sin(ry);
+    let x1=X*cz-Z*sz, z1=X*sz+Z*cz;
+    let y1=Y*cyy-z1*sy, z2=Y*sy+z1*cyy;
+    const perspective=12/(12+z2*.12);
+    return [cx+x1*scale*perspective,cy-y1*scale*perspective,z2];
+  }
+  function polygon(v,fill='#1688c966',stroke='#174b73'){
+    x.beginPath(); v.forEach((p,i)=>{const q=project(p);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});
+    x.closePath(); x.fillStyle=fill; x.fill(); x.strokeStyle=stroke; x.lineWidth=2.5; x.stroke();
+  }
+  function line(a,b,color='#174b73',width=2.5){
+    const p=project(a),q=project(b);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.strokeStyle=color;x.lineWidth=width;x.stroke();
+  }
+  let vertices=[],faces=[],edgePairs=[],labels=[];
+  const A=a/2,Bv=(type==='box'?b:a)/2,H=hv/2;
+  if(type==='cube'||type==='box'){
+    const bx=(type==='cube'?A:A),by=H,bz=(type==='cube'?A:Bv);
+    vertices=[[-bx,-by,-bz],[bx,-by,-bz],[bx,-by,bz],[-bx,-by,bz],[-bx,by,-bz],[bx,by,-bz],[bx,by,bz],[-bx,by,bz]];
+    faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];
+    edgePairs=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  }else if(type.startsWith('prism')){
+    const n=type==='prism3'?3:type==='prism5'?5:4,r=a/1.3;
+    const prismB=(type==='prism4'?Bv:r);
+    for(let i=0;i<n;i++){const ang=2*Math.PI*i/n-Math.PI/2;vertices.push([Math.cos(ang)*r,-H,Math.sin(ang)*prismB]);}
+    for(let i=0;i<n;i++){const ang=2*Math.PI*i/n-Math.PI/2;vertices.push([Math.cos(ang)*r,H,Math.sin(ang)*prismB]);}
+    faces.push([...Array(n).keys()].reverse());
+    faces.push([...Array(n).keys()].map(i=>i+n));
+    for(let i=0;i<n;i++)faces.push([i,(i+1)%n,(i+1)%n+n,i+n]);
+    for(let i=0;i<n;i++){edgePairs.push([i,(i+1)%n],[i,i+n],[i+n,((i+1)%n)+n]);}
+  }else if(type==='pyramid3'||type==='pyramid4'){
+    const n=type==='pyramid3'?3:4,r=a/1.35,prismB=(type==='pyramid4'?Bv:r);
+    for(let i=0;i<n;i++){const ang=2*Math.PI*i/n-Math.PI/2;vertices.push([Math.cos(ang)*r,-H,Math.sin(ang)*prismB]);}
+    vertices.push([0,H,0]); faces.push([...Array(n).keys()].reverse());
+    for(let i=0;i<n;i++)faces.push([i,(i+1)%n,n]);
+    for(let i=0;i<n;i++){edgePairs.push([i,(i+1)%n],[i,n]);}
+  }else if(type==='tetra'){
+    const s=a*.72; vertices=[[-s,-s,-s],[s,-s,s],[s,s,-s],[-s,s,s]];
+    faces=[[0,2,1],[0,1,3],[0,3,2],[1,2,3]];
+    edgePairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  }else if(type==='octa'){
+    const s=a*.72; vertices=[[s,0,0],[-s,0,0],[0,s,0],[0,-s,0],[0,0,s],[0,0,-s]];
+    faces=[[0,2,4],[2,1,4],[1,3,4],[3,0,4],[0,5,2],[2,5,1],[1,5,3],[3,5,0]];
+    edgePairs=[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[2,5],[3,4],[3,5]];
+  }else if(type==='cylinder'||type==='cone'){
+    const r=a/2,n=32,segments=[];
+    if(type==='cylinder'){
+      for(let i=0;i<n;i++){const ang=2*Math.PI*i/n;vertices.push([Math.cos(ang)*r,-H,Math.sin(ang)*r]);vertices.push([Math.cos(ang)*r,H,Math.sin(ang)*r]);}
+      for(let i=0;i<n;i++){const j=(i+1)%n;faces.push([i*2,j*2,j*2+1,i*2+1]);edgePairs.push([i*2,j*2],[i*2,i*2+1]);}
+      faces.push([...Array(n).keys()].reverse().map(i=>i*2));
+      faces.push([...Array(n).keys()].map(i=>i*2+1));
+    }else{
+      for(let i=0;i<n;i++){const ang=2*Math.PI*i/n;vertices.push([Math.cos(ang)*r,-H,Math.sin(ang)*r]);}
+      vertices.push([0,H,0]);
+      for(let i=0;i<n;i++){const j=(i+1)%n;faces.push([i,j,n]);edgePairs.push([i,j],[i,n]);}
+      faces.push([...Array(n).keys()].reverse());
+    }
+  }else if(type==='sphere'){
+    const r=a/2,lat=10,lon=16;
+    vertices.push([0,r,0]);
+    for(let i=1;i<lat;i++){const p=Math.PI*i/lat;for(let j=0;j<lon;j++){const q=2*Math.PI*j/lon;vertices.push([r*Math.sin(p)*Math.cos(q),r*Math.cos(p),r*Math.sin(p)*Math.sin(q)]);}}
+    vertices.push([0,-r,0]);
+    const top=0,bottom=vertices.length-1;
+    for(let j=0;j<lon;j++)faces.push([top,1+j,1+(j+1)%lon]);
+    for(let i=0;i<lat-2;i++){for(let j=0;j<lon;j++){const a1=1+i*lon+j,a2=1+i*lon+(j+1)%lon,b1=1+(i+1)*lon+j,b2=1+(i+1)*lon+(j+1)%lon;faces.push([a1,a2,b2,b1]);}}
+    const last=1+(lat-2)*lon;
+    for(let j=0;j<lon;j++)faces.push([bottom,last+(j+1)%lon,last+j]);
+  }
+  const faceDepths=faces.map((face,index)=>({face,index,depth:face.reduce((sum,i)=>sum+project(vertices[i])[2],0)/face.length}));
+  faceDepths.sort((u,v)=>u.depth-v.depth);
+  faceDepths.forEach(({face,index})=>{
+    const pts=face.map(i=>vertices[i]);
+    const shade=index%2?0.96:0.82;
+    polygon(pts,`rgba(${Math.round(22*shade)},${Math.round(136*shade)},${Math.round(201*shade)},.74)`);
+  });
+  if($('wire').checked){edgePairs.forEach(([i,j])=>line(vertices[i],vertices[j]))}
+  if(type==='cube'||type==='box'||type.startsWith('prism')||type.startsWith('pyramid')||type==='tetra'||type==='octa'){
+    let bottomIndices=[],letters=[];
+    if(type==='tetra'){bottomIndices=[0,1,2,3];letters=['A','B','C','D']}
+    else if(type==='octa'){bottomIndices=[0,1,2,3,4,5];letters=['A','B','C','D','E','F']}
+    else if(type==='cube'||type==='box'||type.startsWith('prism')){
+      const n=type==='cube'||type==='box'?4:type==='prism3'?3:type==='prism5'?5:4;
+      if(type==='cube'||type==='box'){
+        bottomIndices=[0,1,2,3,4,5,6,7];
+        letters=['A','B','C','D','A₁','B₁','C₁','D₁'];
+      }else{
+        const low=[...Array(n).keys()];
+        const top=low.map(v=>v+n);
+        bottomIndices=[...low,...top];
+        letters=bottomIndices.map((_,i)=>i<n?String.fromCharCode(65+i):String.fromCharCode(65+i-n)+'₁');
+      }
+    }else{
+      const n=type==='pyramid3'?3:4;bottomIndices=[...Array(n).keys(),n];letters=[...Array(n)].map((_,i)=>String.fromCharCode(65+i)).concat('S');
+    }
+    bottomIndices.forEach((idx,i)=>{
+      if(idx>=vertices.length)return; const p=project(vertices[idx]);
+      x.beginPath();x.arc(p[0],p[1],Math.max(11,scale*.12),0,Math.PI*2);x.fillStyle='#fff';x.fill();x.strokeStyle='#087fbd';x.lineWidth=3;x.stroke();
+      x.fillStyle='#123e63';x.font=`bold ${Math.max(18,scale*.18)}px Arial`;x.textAlign='center';x.textBaseline='middle';x.fillText(letters[i]||'',p[0],p[1]+1);
+    });
+  }else if(type==='cone'){
+    const p=project(vertices[vertices.length-1]);x.beginPath();x.arc(p[0],p[1],13,0,Math.PI*2);x.fillStyle='#fff';x.fill();x.strokeStyle='#087fbd';x.lineWidth=3;x.stroke();x.fillStyle='#123e63';x.font='bold 20px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('S',p[0],p[1]);
+  }
+  if($('cutOn').checked){
+    const y=+$('cutH').value,ang=+$('angle').value*Math.PI/180;
+    const cutSize=Math.max(A||a/2,Bv||b/2)*1.25;
+    const plane=[
+      [-cutSize,y,-cutSize],[cutSize,y,-cutSize],[cutSize,y,cutSize],[-cutSize,y,cutSize]
+    ].map(v=>[v[0]*Math.cos(ang)-v[2]*Math.sin(ang),v[1],v[0]*Math.sin(ang)+v[2]*Math.cos(ang)]);
+    polygon(plane,'rgba(39,168,232,.24)','#188dc7');
+  }
+  c.addEventListener('pointerdown',e=>{c.drag=true;c.px=e.clientX;c.py=e.clientY;c.setPointerCapture(e.pointerId)});
+  c.addEventListener('pointermove',e=>{if(!c.drag)return;ry+=(e.clientX-c.px)*.009;rx+=(e.clientY-c.py)*.009;rx=Math.max(-1.4,Math.min(1.4,rx));c.px=e.clientX;c.py=e.clientY;drawFallback()});
+  c.addEventListener('pointerup',()=>c.drag=false);
+  c.addEventListener('wheel',e=>{e.preventDefault();fallbackZoom=Math.max(.65,Math.min(1.55,fallbackZoom*(e.deltaY>0?.92:1.08)));drawFallback()});
+  $('viewlabel').textContent=$('shape').selectedOptions[0].text+' · 3D ko‘rinish';
+}
+function boot3d(){
+  calculate($('shape').value,+$('a').value,+$('b').value,+$('h').value);
+  drawFallback();
+  $('viewlabel').textContent=$('shape').selectedOptions[0].text+' · 3D ko‘rinish';
+}
 boot3d();
 </script>
 <script>
@@ -169,6 +317,9 @@ function renderProfile(){if(!currentAccount)return;let u=currentAccount;$('profi
 async function saveProgress(xp,score,win){try{let r=await api('/api/progress',{method:'POST',body:JSON.stringify({xp,score,win})});setAccount(r.user)}catch(e){console.warn(e)}}
 async function loadLeaderboard(){try{let r=await api('/api/leaderboard');$('leaderboardList').innerHTML=r.users.map((u,i)=>`<div class="match"><b>${i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.'} ${u.first} ${u.last}</b><span class="rankpill">${u.tournaments_played} ta turnir</span><b>${u.tournament_points} ball</b></div>`).join('')||'Hozircha turnirda qatnashgan o‘quvchilar yo‘q.'}catch(e){$('leaderboardList').textContent=e.message}}
 async function loadStudentRoster(){try{let r=await api('/api/students');$('studentRoster').innerHTML=r.students.length?r.students.map((u,i)=>`<span class="rankpill" style="margin:4px">${i+1}. ${u.first} ${u.last}</span>`).join(''):'Hali o‘quvchi ro‘yxatdan o‘tmagan.'}catch(e){$('studentRoster').textContent=e.message}}
+async function loadRoster(){try{let r=await api('/api/roster');const students=r.students||[];$('rosterCount').textContent=students.length+' / 15';$('rosterList').innerHTML=students.length?students.map((u,index)=>`<div class="roster-row"><b>${index+1}. ${u.first} ${u.last}</b><div class="roster-meta"><span class="rankpill">${u.tournament_points||0} ball</span><span class="rankpill">${u.tournaments_played||0} turnir</span><button class="btn" style="padding:6px 9px" onclick="deleteRosterStudent(${u.id})">O‘chirish</button></div></div>`).join(''):'<div class="roster-empty">Hozircha qo‘shilgan o‘quvchi yo‘q.</div>'}catch(e){$('rosterError').textContent=e.message}}
+async function addRosterStudent(){const first=$('rosterFirst').value.trim(),last=$('rosterLast').value.trim();$('rosterError').textContent='';if(!first||!last){$('rosterError').textContent='Ism va familiyani kiriting.';return}try{await api('/api/roster',{method:'POST',body:JSON.stringify({first,last})});$('rosterFirst').value='';$('rosterLast').value='';await loadRoster();await loadStudentRoster()}catch(e){$('rosterError').textContent=e.message}}
+async function deleteRosterStudent(id){if(!confirm('Bu o‘quvchini ro‘yxatdan o‘chirish?'))return;try{await api('/api/roster/'+id,{method:'DELETE'});await loadRoster();await loadStudentRoster()}catch(e){$('rosterError').textContent=e.message}}
 const repairBank=[
 {q:'Tetraedr haqida qaysi ma’lumot xato?',a:['4 ta uchburchak yuzi bor','6 ta qirrasi bor','4 ta uchi bor','6 ta kvadrat yuzi bor'],c:3,why:'Tetraedr 4 ta uchburchak yuzdan tashkil topadi; kvadrat yuzi yo‘q.'},
 {q:'Kubning qaysi xususiyati noto‘g‘ri?',a:['6 ta yuzi bor','8 ta uchi bor','12 ta qirrasi bor','6 ta uchiga ega'],c:3,why:'Kubda 8 ta uch mavjud.'},
@@ -194,7 +345,7 @@ startGame=function(m){if(m==='bot')m='one';oldStartGame(m)};
 const oldNextQuestion=nextQuestion;
 nextQuestion=async function(){if(qi>=questionSet.length-1){let finalScore=mode==='two'?Math.max(...teamScore):score;let win=mode==='two'?teamScore[0]!==teamScore[1]:score>=50;await saveProgress(finalScore,finalScore,win)}return oldNextQuestion()};
 const oldPage=page;
-page=function(id){oldPage(id);if(id==='profile')renderProfile();if(id==='leaderboard')loadLeaderboard();if(id==='tournament')loadStudentRoster()};
+page=function(id){oldPage(id);if(id==='profile')renderProfile();if(id==='leaderboard')loadLeaderboard();if(id==='tournament')loadStudentRoster();if(id==='roster')loadRoster()};
 const shapeStories={
  cube:['Kub','Kubning oltita yuzi teng kvadrat, o‘n ikkita qirrasi teng uzunlikda va sakkizta uchi mavjud. U geometriyaning eng sodda muntazam jismlaridan biridir.','Zar, maktab qurilishi maketi, qutilar, muz kublari va kompyuter 3D modellarida ko‘p uchraydi.'],
  box:['To‘g‘ri burchakli parallelepiped','Uchta juft to‘g‘ri burchakli yoqqa ega jism. Qarama-qarshi yoqlari teng, tomonlari uzunlik, en va balandlik bilan tavsiflanadi.','Kitob, shkaf, g‘isht, xona, taxta va yuk konteynerlari bu shaklga yaqin bo‘ladi.'],
